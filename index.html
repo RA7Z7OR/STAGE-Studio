@@ -9,13 +9,13 @@
 <meta name="theme-color" content="#0a0716">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="STAGE Studio">
-<meta property="og:title" content="STAGE Studio v3.6 — браузерная 3D-студия">
+<meta property="og:title" content="STAGE Studio v3.7 — браузерная 3D-студия">
 <meta property="og:description" content="Создавайте 3D-сцены прямо в браузере: модели, материалы, освещение, анимация и рендеринг на WebGL.">
 <meta property="og:locale" content="ru_RU">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="STAGE Studio v3.6 — браузерная 3D-студия">
+<meta name="twitter:title" content="STAGE Studio v3.7 — браузерная 3D-студия">
 <meta name="twitter:description" content="Бесплатная браузерная 3D-студия для создания сцен, настройки материалов, освещения, анимации и рендеринга.">
-<title>STAGE Studio v3.6 — браузерная 3D-студия</title>
+<title>STAGE Studio v3.7 — браузерная 3D-студия</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='7' fill='%238b5cf6'/%3E%3Cpath d='M16 8l7 4v8l-7 4-7-4v-8z' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
 <style>
 :root{
@@ -467,6 +467,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .pnr.on{border-color:var(--cyan)}
 .pnr .nn{width:17px;height:17px;flex:none;border-radius:50%;background:var(--g5);color:#04202a;font-size:8.5px;font-weight:900;display:flex;align-items:center;justify-content:center}
 .pnr button.nm2{flex:1;min-width:0;font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:none;border:none;color:inherit;font-family:inherit;text-align:left;cursor:pointer;padding:0}
+.pnr input.nmEdit{flex:1;min-width:0;width:0;font:inherit;font-size:10.5px;color:var(--tx);background:rgba(10,7,22,.75);border:1px solid var(--ln2);border-radius:5px;padding:3px 5px;outline:none}
 .tele{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:7px}
 .tele span{font-size:9px;font-weight:700;color:var(--lav);background:rgba(139,92,246,.1);border:1px solid var(--ln);border-radius:99px;padding:3px 7px;font-variant-numeric:tabular-nums}
 .tele span b{color:var(--tx)}
@@ -1226,7 +1227,7 @@ footer{font-size:10.5px;padding:11px 12px;flex-direction:column;gap:6px;margin-b
 <div class="brand">
 <svg width="27" height="27" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#e879f9"/></linearGradient></defs><rect x="3" y="3" width="26" height="26" rx="7" fill="url(#lg)"/><path d="M16 8l7 4v8l-7 4-7-4v-8z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M16 16l7-4M16 16v8M16 16l-7-4" stroke="#fff" stroke-width="1.4" opacity=".8"/></svg>
 <div>STAGE STUDIO<small data-i18n="appSub"></small></div>
-<span class="ver" id="verTop">v3.6</span>
+<span class="ver" id="verTop">v3.7</span>
 </div>
 <div class="hr">
 <div class="lang" id="langBox">
@@ -1384,7 +1385,7 @@ footer{font-size:10.5px;padding:11px 12px;flex-direction:column;gap:6px;margin-b
 <script>
 (function(){
 "use strict";
-var VER="v3.6";
+var VER="v3.7";
 var KEY="stagestudio-v35";
 var NL=String.fromCharCode(10),CR=String.fromCharCode(13),BS=String.fromCharCode(92),NUL=String.fromCharCode(0);
 function J(a){return a.join(NL)}
@@ -8376,8 +8377,12 @@ renderAnn();ovDirty=true;
 r.appendChild(nm);
 var ed=E("button","sx");ed.type="button";ed.textContent="✎";ed.title=t("rename");
 ed.addEventListener("click",function(){
-var v=prompt(t("pinLabel"),a.title||"");
-if(v!==null){a.title=v.slice(0,48);renderAnn();ovDirty=true;queueSave()}
+var input=E("input","nmEdit");input.type="text";input.maxLength=48;input.value=a.title||"";input.setAttribute("aria-label",t("pinLabel"));
+nm.replaceWith(input);ed.disabled=true;input.focus();input.select();
+var finished=false;
+function finish(save){if(finished)return;finished=true;if(save){a.title=input.value.trim().slice(0,48)}renderAnn();ovDirty=true;if(save)queueSave()}
+input.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();finish(true)}else if(e.key==="Escape"){e.preventDefault();finish(false)}});
+input.addEventListener("blur",function(){finish(true)});
 });
 r.appendChild(ed);
 var del=E("button","sx");del.type="button";del.textContent="✕";del.title=t("del");
